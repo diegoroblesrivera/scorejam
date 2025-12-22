@@ -33,6 +33,12 @@ public class EnemyController : MonoBehaviour
         Vector3 startPos = transform.position;
         startPos.x = respawnX;
         transform.position = startPos;
+
+        TrickManager trickManager = FindObjectOfType<TrickManager>();
+        if (trickManager != null)
+        {
+            trickManager.StartNextEncounter();
+        }
     }
 
     void OnDisable()
@@ -51,6 +57,16 @@ public class EnemyController : MonoBehaviour
     }
 
     private void OnBurlado(InputAction.CallbackContext context)
+    {
+        if (!isBurlado)
+        {
+            isBurlado = true;
+            animator.SetTrigger("burlado");
+            StartCoroutine(BlinkAndDisappear());
+        }
+    }
+
+    public void TriggerBurladoEffect()
     {
         if (!isBurlado)
         {

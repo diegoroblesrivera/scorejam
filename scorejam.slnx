@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Febucci.TextAnimator.Runtime.csproj" />
+  <Project Path="Danqzq.LeaderboardCreator.csproj" />
+  <Project Path="Febucci.TextAnimator.Editor.csproj" />
+  <Project Path="LeaderboardCreatorEditor.csproj" />
+</Solution>
